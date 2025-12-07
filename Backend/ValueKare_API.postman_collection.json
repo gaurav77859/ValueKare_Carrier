@@ -1,0 +1,1243 @@
+{
+  "info": {
+    "name": "ValueKare API",
+    "description": "Complete API test collection for ValueKare backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@valuekare.in\",\n  \"password\": \"Admin@123456\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "login"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/me",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "me"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Admin User\",\n  \"avatar\": \"https://example.com/avatar.jpg\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/profile",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "profile"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Change Password",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"Admin@123456\",\n  \"newPassword\": \"NewAdmin@123456\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/change-password",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "change-password"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Admin (Super Admin Only)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"New Admin\",\n  \"email\": \"newadmin@valuekare.in\",\n  \"password\": \"Admin@123456\",\n  \"role\": \"admin\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/admins",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "admins"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Admins (Super Admin Only)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/admins",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "admins"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Admin (Super Admin Only)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/auth/admins/{{admin_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "auth", "admins", "{{admin_id}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Public - Home",
+      "item": [
+        {
+          "name": "Get Home Content",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/public/home",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "public", "home"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Public - About",
+      "item": [
+        {
+          "name": "Get About Content",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/public/about",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "public", "about"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Public - Services",
+      "item": [
+        {
+          "name": "Get All Services",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/public/services",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "public", "services"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Service by Slug",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/public/services/service-slug",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "public", "services", "service-slug"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Public - Solutions",
+      "item": [
+        {
+          "name": "Get All Solutions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/public/solutions",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "public", "solutions"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Solution by Slug",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/public/solutions/solution-slug",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "public", "solutions", "solution-slug"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Industries",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/public/solutions/industries",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "public", "solutions", "industries"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Public - Careers",
+      "item": [
+        {
+          "name": "Get All Careers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/public/careers",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "public", "careers"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Career by Slug",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/public/careers/career-slug",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "public", "careers", "career-slug"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Departments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/public/careers/departments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "public", "careers", "departments"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Submit Application",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "careerId",
+                  "value": "{{career_id}}",
+                  "type": "text"
+                },
+                {
+                  "key": "fullName",
+                  "value": "John Doe",
+                  "type": "text"
+                },
+                {
+                  "key": "email",
+                  "value": "john@example.com",
+                  "type": "text"
+                },
+                {
+                  "key": "phone",
+                  "value": "+1234567890",
+                  "type": "text"
+                },
+                {
+                  "key": "experience",
+                  "value": "5",
+                  "type": "text"
+                },
+                {
+                  "key": "resume",
+                  "type": "file",
+                  "src": []
+                },
+                {
+                  "key": "coverLetter",
+                  "value": "I am interested in this position...",
+                  "type": "text"
+                },
+                {
+                  "key": "portfolio",
+                  "value": "https://example.com/portfolio",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/public/applications",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "public", "applications"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Public - Blogs",
+      "item": [
+        {
+          "name": "Get All Blogs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/public/blogs",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "public", "blogs"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Blog by Slug",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/public/blogs/blog-slug",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "public", "blogs", "blog-slug"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/public/blogs/categories",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "public", "blogs", "categories"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Tags",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/public/blogs/tags",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "public", "blogs", "tags"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Public - Gallery",
+      "item": [
+        {
+          "name": "Get All Gallery Items",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/public/gallery",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "public", "gallery"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Gallery Categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/public/gallery/categories",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "public", "gallery", "categories"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Public - Clients",
+      "item": [
+        {
+          "name": "Get All Clients",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/public/clients",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "public", "clients"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Client Testimonials",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/public/clients/testimonials",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "public", "clients", "testimonials"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Public - Contact",
+      "item": [
+        {
+          "name": "Get Contact Info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/public/contact",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "public", "contact"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Submit Contact Form",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"John Doe\",\n  \"email\": \"john@example.com\",\n  \"phone\": \"+1234567890\",\n  \"subject\": \"Inquiry\",\n  \"message\": \"I would like to know more about your services.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/public/contact",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "public", "contact"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Admin - Home Management",
+      "item": [
+        {
+          "name": "Update Home Content",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "heading",
+                  "value": "Welcome to ValueKare",
+                  "type": "text"
+                },
+                {
+                  "key": "subheading",
+                  "value": "Your trusted healthcare partner",
+                  "type": "text"
+                },
+                {
+                  "key": "cta",
+                  "value": "Get Started",
+                  "type": "text"
+                },
+                {
+                  "key": "heroImage",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/home",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "home"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Stat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"label\": \"Happy Clients\",\n  \"value\": 500\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/home/stats",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "home", "stats"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Remove Stat",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/home/stats/0",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "home", "stats", "0"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Add Why Choose Us",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Expert Team\",\n  \"description\": \"Our team consists of healthcare professionals.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/home/why-choose-us",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "home", "why-choose-us"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Remove Why Choose Us",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/home/why-choose-us/0",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "home", "why-choose-us", "0"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Admin - Services Management",
+      "item": [
+        {
+          "name": "Create Service",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "Healthcare Management",
+                  "type": "text"
+                },
+                {
+                  "key": "shortDescription",
+                  "value": "Comprehensive healthcare management solutions",
+                  "type": "text"
+                },
+                {
+                  "key": "fullDescription",
+                  "value": "We provide comprehensive healthcare management solutions tailored to your needs.",
+                  "type": "text"
+                },
+                {
+                  "key": "icon",
+                  "value": "hospital",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "src": []
+                },
+                {
+                  "key": "features",
+                  "value": "[\"Feature 1\", \"Feature 2\"]",
+                  "type": "text"
+                },
+                {
+                  "key": "order",
+                  "value": "1",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/services",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "services"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Service",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "Updated Service Title",
+                  "type": "text"
+                },
+                {
+                  "key": "shortDescription",
+                  "value": "Updated description",
+                  "type": "text"
+                },
+                {
+                  "key": "fullDescription",
+                  "value": "Updated full description",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/services/{{service_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "services", "{{service_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Service",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/services/{{service_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "services", "{{service_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Reorder Services",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"services\": [\n    {\"id\": \"service_id_1\", \"order\": 1},\n    {\"id\": \"service_id_2\", \"order\": 2}\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/services/reorder",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "services", "reorder"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Admin - Careers Management",
+      "item": [
+        {
+          "name": "Get All Careers (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/careers",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "careers"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Career",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Senior Full Stack Developer\",\n  \"department\": \"Engineering\",\n  \"location\": \"Bangalore\",\n  \"locationType\": \"hybrid\",\n  \"employmentType\": \"full-time\",\n  \"experienceLevel\": \"senior\",\n  \"minExperience\": 5,\n  \"maxExperience\": 8,\n  \"salaryRange\": {\n    \"min\": 1000000,\n    \"max\": 1500000,\n    \"currency\": \"INR\",\n    \"period\": \"yearly\"\n  },\n  \"description\": \"We are looking for a senior full stack developer...\",\n  \"responsibilities\": [\n    \"Design and implement scalable solutions\",\n    \"Lead a team of developers\"\n  ],\n  \"requirements\": [\n    \"5+ years experience\",\n    \"Strong TypeScript knowledge\",\n    \"Experience with React and Node.js\"\n  ],\n  \"skills\": [\n    \"TypeScript\",\n    \"React\",\n    \"Node.js\",\n    \"MongoDB\"\n  ],\n  \"numberOfOpenings\": 2,\n  \"isActive\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/careers",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "careers"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Career",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Updated Job Title\",\n  \"department\": \"Engineering\",\n  \"location\": \"Bangalore\",\n  \"numberOfOpenings\": 3\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/careers/{{career_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "careers", "{{career_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Toggle Career Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/careers/{{career_id}}/toggle-status",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "careers", "{{career_id}}", "toggle-status"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Career",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/careers/{{career_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "careers", "{{career_id}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Admin - Blogs Management",
+      "item": [
+        {
+          "name": "Get All Blogs (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/blogs",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "blogs"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Blog",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "Introduction to Healthcare Technology\",
+                  "type": "text"
+                },
+                {
+                  "key": "excerpt",
+                  "value": "Explore how technology is transforming healthcare.\",
+                  "type": "text"
+                },
+                {
+                  "key": "content",
+                  "value": "Healthcare technology is rapidly evolving...\",
+                  "type": "text"
+                },
+                {
+                  "key": "category",
+                  "value": "Technology\",
+                  "type": "text"
+                },
+                {
+                  "key": "tags",
+                  "value": \"[\\\"healthcare\\\", \\\"technology\\\"]\",
+                  "type": "text"
+                },
+                {
+                  "key": "author[name]",
+                  "value": "John Doe\",
+                  "type": "text"
+                },
+                {
+                  "key": "author[bio]",
+                  "value": \"Healthcare expert\",
+                  "type": "text"
+                },
+                {
+                  "key": "featuredImage",
+                  "type": "file",
+                  "src": []
+                },
+                {
+                  "key": "isPublished",
+                  "value": \"true\",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/blogs",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "blogs"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Blog",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "title",
+                  "value": "Updated Blog Title\",
+                  "type": "text"
+                },
+                {
+                  "key": "content",
+                  "value": "Updated content...\",
+                  "type": "text"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/blogs/{{blog_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "blogs", "{{blog_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Toggle Publish Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/blogs/{{blog_id}}/toggle-publish",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "blogs", "{{blog_id}}", "toggle-publish"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Blog",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/blogs/{{blog_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "blogs", "{{blog_id}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Admin - Applications Management",
+      "item": [
+        {
+          "name": "Get All Applications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/applications",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "applications"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Application Stats",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/applications/stats",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "applications", "stats"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Application by ID",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/applications/{{application_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "applications", "{{application_id}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Application Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"shortlisted\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/applications/{{application_id}}/status",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "applications", "{{application_id}}", "status"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Application",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/v1/admin/applications/{{application_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "admin", "applications", "{{application_id}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Health Check",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/health",
+              "host": ["{{base_url}}"],
+              "path": ["health"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "service_id",
+      "value": ""
+    },
+    {
+      "key": "career_id",
+      "value": ""
+    },
+    {
+      "key": "blog_id",
+      "value": ""
+    },
+    {
+      "key": "application_id",
+      "value": ""
+    },
+    {
+      "key": "admin_id",
+      "value": ""
+    }
+  ]
+}
