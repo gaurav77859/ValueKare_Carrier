@@ -1,4 +1,5 @@
-import express, { Application } from 'express';
+// src/app.ts
+import express, { Application, Request, Response, NextFunction } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
 import morgan from 'morgan';
@@ -7,100 +8,138 @@ import rateLimit from 'express-rate-limit';
 import mongoSanitize from 'express-mongo-sanitize';
 import hpp from 'hpp';
 import path from 'path';
+import dotenv from 'dotenv';
 
-import { config } from './src/config/env';
+import contentRoutes from './routes/content.routes'; // your existing routes
 
-import { connectDatabase } from './src/database';
-import routes from './routes';
-import { errorHandler, notFound } from './middleware/errorHandler';
+dotenv.config();
+
+// --- Basic config ---
+const NODE_ENV = process.env.NODE_ENV || 'development';
+const PORT = Number(process.env.PORT) || 5000;
+
+// you can set FRONTEND_URL in .env for production
+const FRONTEND_URL = process.env.FRONTEND_URL || 'http://localhost:3000';
+
+// rate limit config (can be moved to env if you like)
+const RATE_LIMIT_WINDOW_MS = Number(process.env.RATE_LIMIT_WINDOW_MS) || 15 * 60 * 1000; // 15 minutes
+const RATE_LIMIT_MAX = Number(process.env.RATE_LIMIT_MAX) || 100; // requests per window per IP
 
 const app: Application = express();
 
-// Trust proxy
+// Trust proxy (needed if behind reverse proxy / load balancer)
 app.set('trust proxy', 1);
 
-// Security Middleware
+// --- Security middleware ---
 app.use(helmet());
+
+// CORS
 app.use(
   cors({
-    origin: process.env.NODE_ENV === 'production' 
-      ? config.frontendUrl 
-      : ['http://localhost:3000', 'http://localhost:5173'],
+    origin:
+      NODE_ENV === 'production'
+        ? FRONTEND_URL
+        : ['http://localhost:3000', 'http://localhost:5173'],
     credentials: true,
   })
 );
 
-// Rate Limiting
+// Rate limiting for all API routes
 const limiter = rateLimit({
-  windowMs: config.rateLimit.windowMs,
-  max: config.rateLimit.max,
-  message: 'Too many requests, please try again later.',
+  windowMs: RATE_LIMIT_WINDOW_MS,
+  max: RATE_LIMIT_MAX,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: 'Too many requests from this IP, please try again later.',
 });
 app.use('/api', limiter);
 
-// Body Parser
+// --- Body parsing ---
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 
-// Data Sanitization
-app.use(mongoSanitize());
-app.use(hpp());
+// --- Data sanitization ---
+app.use(mongoSanitize()); // prevent NoSQL injection
+app.use(hpp()); // prevent HTTP param pollution
 
-// Compression
+// --- Compression ---
 app.use(compression());
 
-// Logging
-if (config.nodeEnv === 'development') {
+// --- Logging ---
+if (NODE_ENV === 'development') {
   app.use(morgan('dev'));
 } else {
   app.use(morgan('combined'));
 }
 
-// Static Files
-app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
+// --- Static files (optional uploads folder) ---
+app.use(
+  '/uploads',
+  express.static(path.join(__dirname, '../uploads'))
+);
 
-// API Routes
-app.use('/api/v1', routes);
-
-// Health Check
-app.get('/health', (req, res) => {
-  res.status(200).json({ status: 'OK', timestamp: new Date().toISOString() });
+// --- Health check ---
+app.get('/health', (req: Request, res: Response) => {
+  res.status(200).json({
+    status: 'OK',
+    env: NODE_ENV,
+    timestamp: new Date().toISOString(),
+  });
 });
 
-// Error Handling
-app.use(notFound);
-app.use(errorHandler);
+// --- API Routes ---
+app.use('/api/v1/content', contentRoutes);
 
-// Start Server
-const startServer = async (): Promise<void> => {
-  try {
-    await connectDatabase();
+// --- 404 handler ---
+app.use((req: Request, res: Response, next: NextFunction) => {
+  const error: any = new Error(`Route ${req.originalUrl} not found`);
+  error.statusCode = 404;
+  next(error);
+});
 
-    app.listen(config.port, () => {
-      console.log(`
-🚀 Server is running!
-📍 Environment: ${config.nodeEnv}
-🔗 URL: http://localhost:${config.port}
-📚 API: http://localhost:${config.port}/api/v1
-      `);
+// --- Central error handler ---
+app.use(
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  (err: any, req: Request, res: Response, _next: NextFunction) => {
+    const statusCode = err.statusCode || 500;
+    const message =
+      err.message || 'Something went wrong. Please try again later.';
+
+    if (NODE_ENV !== 'production') {
+      console.error(err);
+    }
+
+    res.status(statusCode).json({
+      success: false,
+      message,
+      ...(NODE_ENV !== 'production' && { stack: err.stack }),
     });
-  } catch (error) {
-    console.error('Failed to start server:', error);
-    process.exit(1);
   }
+);
+
+// --- Start server ---
+// If you have a DB, you can connect here before listen()
+// e.g. await connectDatabase();
+const server = app.listen(PORT, () => {
+  console.log(`
+🚀 Server is running
+📍 Environment: ${NODE_ENV}
+🔗 URL: http://localhost:${PORT}
+📚 API: http://localhost:${PORT}/api/v1/content
+  `);
+});
+
+// --- Graceful shutdown ---
+const shutdown = (signal: string) => {
+  console.log(`${signal} received: closing HTTP server`);
+  server.close(() => {
+    console.log('HTTP server closed');
+    // If you have a DB connection, close it here as well
+    process.exit(0);
+  });
 };
 
-startServer();
-
-// Graceful shutdown
-process.on('SIGTERM', () => {
-  console.log('SIGTERM signal received: closing HTTP server');
-  process.exit(0);
-});
-
-process.on('SIGINT', () => {
-  console.log('SIGINT signal received: closing HTTP server');
-  process.exit(0);
-});
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));
 
 export default app;
